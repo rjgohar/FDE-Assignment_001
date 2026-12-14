@@ -1,0 +1,7 @@
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/** True when the string is a well-formed uuid (deck and card ids are uuids). */
+export function isUuid(id: string): boolean {
+  return UUID_PATTERN.test(id);
+}
