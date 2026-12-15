@@ -2,6 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import {
+  errorClass,
+  largeButtonClass,
+  primaryButtonClass,
+  primaryColors,
+} from "@/app/ui";
 import { answerCard } from "./actions";
 
 export type StudyCard = { id: string; front: string; back: string };
@@ -22,11 +28,11 @@ export function StudySession(props: { deckId: string; queue: StudyCard[] }) {
 
   if (index >= queue.length) {
     return (
-      <section className="flex flex-col gap-4">
-        <p className="text-lg font-semibold">
+      <section className="index-card reveal flex flex-col gap-6 rounded-lg px-5 pt-14 pb-6 sm:px-8">
+        <p className="text-2xl leading-8 font-extrabold">
           Session complete: {correctCount} correct, {missedCount} missed
         </p>
-        <Link href={`/decks/${props.deckId}`} className="underline">
+        <Link href={`/decks/${props.deckId}`} className={`${primaryButtonClass} self-start`}>
           Back to deck
         </Link>
       </section>
@@ -52,44 +58,63 @@ export function StudySession(props: { deckId: string; queue: StudyCard[] }) {
     setIndex((i) => i + 1);
   }
 
+  const progress = (index / queue.length) * 100;
+
   return (
-    <section className="flex flex-col gap-4">
-      <p className="text-sm">
-        Card {index + 1} / {queue.length}
-      </p>
-      <div className="border rounded p-4 flex flex-col gap-2">
-        <p className="break-words text-lg">{card.front}</p>
-        {revealed && <p className="break-words border-t pt-2">{card.back}</p>}
-      </div>
-      {revealed ? (
-        <div className="flex gap-2">
-          <button
-            type="button"
-            disabled={saving}
-            onClick={() => answer(true)}
-            className="border rounded px-3 py-1"
+    <section className="flex flex-col gap-5">
+      <article className="index-card flex min-h-[19.5rem] flex-col rounded-lg">
+        <header className="flex h-14 items-center justify-between gap-4 px-5 sm:px-8">
+          <p className="text-sm font-semibold text-ink-soft">
+            Card {index + 1} / {queue.length}
+          </p>
+          <div
+            aria-hidden="true"
+            className="h-1.5 w-24 overflow-hidden rounded-full bg-rule/60 sm:w-40"
           >
-            Got it
-          </button>
+            <div
+              className="h-full rounded-full bg-pass transition-[width] duration-300 motion-reduce:transition-none"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+        </header>
+        <div className="flex flex-col px-5 pb-8 sm:px-8">
+          <p className="text-2xl leading-8 font-bold break-words">{card.front}</p>
+          {revealed && (
+            <p className="reveal mt-8 text-xl leading-8 break-words text-ink-soft">
+              {card.back}
+            </p>
+          )}
+        </div>
+      </article>
+      {revealed ? (
+        <div className="grid grid-cols-2 gap-3">
           <button
             type="button"
             disabled={saving}
             onClick={() => answer(false)}
-            className="border rounded px-3 py-1"
+            className={`${largeButtonClass} border-2 border-margin bg-card text-margin hover:bg-margin/10`}
           >
             Missed it
+          </button>
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => answer(true)}
+            className={`${largeButtonClass} bg-pass text-card hover:bg-pass/85`}
+          >
+            Got it
           </button>
         </div>
       ) : (
         <button
           type="button"
           onClick={() => setRevealed(true)}
-          className="self-start border rounded px-3 py-1"
+          className={`${largeButtonClass} ${primaryColors}`}
         >
           Show answer
         </button>
       )}
-      <p aria-live="polite" className="text-red-600">
+      <p aria-live="polite" className={errorClass}>
         {error}
       </p>
     </section>

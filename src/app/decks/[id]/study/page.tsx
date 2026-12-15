@@ -1,6 +1,11 @@
-import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import {
+  BackLink,
+  deckTitleClass,
+  emptyStateClass,
+  pageClass,
+} from "@/app/ui";
 import { listCards } from "@/lib/cards";
 import { getDeck } from "@/lib/decks";
 import { orderStudyQueue } from "@/lib/leitner";
@@ -14,18 +19,14 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
   if (!deck) {
     return (
       <>
+        <BackLink href="/">← All decks</BackLink>
         <p>Deck not found</p>
-        <Link href="/" className="underline">
-          ← All decks
-        </Link>
       </>
     );
   }
 
   const backLink = (
-    <Link href={`/decks/${deck.id}`} className="underline">
-      ← Back to deck
-    </Link>
+    <BackLink href={`/decks/${deck.id}`}>← Back to deck</BackLink>
   );
 
   // Built once per page load and fixed for the whole session (Leitner Rule 7).
@@ -37,8 +38,12 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
     return (
       <>
         {backLink}
-        <h1 className="text-2xl font-bold">{deck.name}</h1>
-        <p>Add cards first</p>
+        <h1 className={deckTitleClass}>
+          {deck.name}
+        </h1>
+        <p className={emptyStateClass}>
+          Add cards first
+        </p>
       </>
     );
   }
@@ -46,7 +51,9 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       {backLink}
-      <h1 className="text-2xl font-bold">Study: {deck.name}</h1>
+      <h1 className="text-xl font-bold text-ink-soft break-words">
+        Study: {deck.name}
+      </h1>
       <StudySession deckId={deck.id} queue={queue} />
     </>
   );
@@ -54,8 +61,8 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
 
 export default function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
   return (
-    <main className="mx-auto w-full max-w-xl p-6 flex flex-col gap-6">
-      <Suspense fallback={<p>Loading session…</p>}>
+    <main className={pageClass}>
+      <Suspense fallback={<p className="text-ink-soft">Loading session…</p>}>
         <StudyDetails params={params} />
       </Suspense>
     </main>

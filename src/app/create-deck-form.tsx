@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { MAX_TEXT_LENGTH } from "@/lib/validation";
 import { createDeck, type FormState } from "./actions";
+import { errorClass, inputClass, panelClass, primaryButtonClass } from "./ui";
 
 const initialState: FormState = {};
 
@@ -10,28 +11,26 @@ export function CreateDeckForm() {
   const [state, formAction, pending] = useActionState(createDeck, initialState);
 
   return (
-    <form action={formAction} className="flex flex-col gap-2">
-      <label htmlFor="name" className="font-medium">
+    <form action={formAction} className={`${panelClass} flex flex-col gap-2`}>
+      <label htmlFor="name" className="font-semibold">
         New deck
       </label>
-      <div className="flex gap-2">
+      <div className="flex flex-col gap-2 sm:flex-row">
         <input
           id="name"
           name="name"
           required
           maxLength={MAX_TEXT_LENGTH}
           placeholder="e.g. Biology"
-          className="flex-1 border rounded px-2 py-1"
+          aria-invalid={state.error ? true : undefined}
+          aria-describedby={state.error ? "name-error" : undefined}
+          className={inputClass}
         />
-        <button
-          type="submit"
-          disabled={pending}
-          className="border rounded px-3 py-1"
-        >
+        <button type="submit" disabled={pending} className={primaryButtonClass}>
           {pending ? "Creating…" : "Create"}
         </button>
       </div>
-      <p aria-live="polite" className="text-red-600">
+      <p id="name-error" aria-live="polite" className={errorClass}>
         {state.error}
       </p>
     </form>
