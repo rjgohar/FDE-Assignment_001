@@ -2,12 +2,14 @@ import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { listDecks } from "@/lib/decks";
+import { cardCountLabel } from "@/lib/format";
 import { deleteDeck } from "./actions";
 import { CreateDeckForm } from "./create-deck-form";
 import {
-  dangerButtonClass,
+  deleteButtonClass,
   emptyStateClass,
   pageClass,
+  sectionTitleClass,
   surfaceClass,
 } from "./ui";
 
@@ -16,28 +18,29 @@ async function DeckList() {
   const decks = await listDecks();
 
   if (decks.length === 0) {
-    return (
-      <p className={emptyStateClass}>
-        No decks yet. Create one above.
-      </p>
-    );
+    return <p className={emptyStateClass}>No decks yet. Create one above.</p>;
   }
 
   return (
-    <ul className="flex flex-col gap-2">
+    <ul className="flex flex-col gap-3">
       {decks.map((deck) => (
         <li
           key={deck.id}
-          className={`${surfaceClass} flex items-center gap-2 pr-2`}
+          className={`${surfaceClass} flex items-center gap-2 pr-2 transition-colors hover:border-accent/40`}
         >
           <Link
             href={`/decks/${deck.id}`}
-            className="flex min-h-14 min-w-0 flex-1 items-center rounded-l-lg px-4 text-lg font-semibold break-words hover:bg-desk/50"
+            className="group flex min-h-16 min-w-0 flex-1 flex-col justify-center rounded-l-xl px-4 py-3"
           >
-            <span className="min-w-0 break-words">{deck.name}</span>
+            <span className="min-w-0 break-words font-semibold group-hover:text-accent">
+              {deck.name}
+            </span>
+            <span className="text-sm text-muted">
+              {cardCountLabel(deck.cardCount)}
+            </span>
           </Link>
           <form action={deleteDeck.bind(null, deck.id)}>
-            <button type="submit" className={dangerButtonClass}>
+            <button type="submit" className={deleteButtonClass}>
               Delete
             </button>
           </form>
@@ -50,11 +53,11 @@ async function DeckList() {
 export default function Home() {
   return (
     <main className={pageClass}>
-      <h1 className="text-4xl font-extrabold tracking-tight">StudySprint</h1>
+      <h1 className="text-3xl font-bold tracking-tight">StudySprint</h1>
       <CreateDeckForm />
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">Decks</h2>
-        <Suspense fallback={<p className="text-ink-soft">Loading decks…</p>}>
+        <h2 className={sectionTitleClass}>Decks</h2>
+        <Suspense fallback={<p className="text-muted">Loading decks…</p>}>
           <DeckList />
         </Suspense>
       </section>

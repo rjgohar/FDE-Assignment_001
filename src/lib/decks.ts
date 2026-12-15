@@ -6,13 +6,19 @@ export type Deck = { id: string; name: string; created_at: string };
 
 const DECK_COLUMNS = "id, name, created_at";
 
-export async function listDecks(): Promise<Deck[]> {
+export type DeckSummary = Deck & { cardCount: number };
+
+/** All decks, oldest first, each with its number of cards. */
+export async function listDecks(): Promise<DeckSummary[]> {
   const { data, error } = await db()
     .from("decks")
-    .select(DECK_COLUMNS)
+    .select(`${DECK_COLUMNS}, cards(count)`)
     .order("created_at", { ascending: true });
   if (error) throw new Error(`Could not load decks: ${error.message}`);
-  return data;
+  return data.map(({ cards, ...deck }) => ({
+    ...deck,
+    cardCount: cards[0]?.count ?? 0,
+  }));
 }
 
 /** Returns null when the id is malformed or no deck has it. */

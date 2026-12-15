@@ -1,4 +1,9 @@
-import { BoxBadge, dangerButtonClass, surfaceClass } from "@/app/ui";
+import {
+  BoxBadge,
+  deleteButtonClass,
+  sectionTitleClass,
+  surfaceClass,
+} from "@/app/ui";
 import type { Card } from "@/lib/cards";
 import { deleteCard } from "./actions";
 
@@ -7,29 +12,29 @@ export function CardList({ deckId, cards }: { deckId: string; cards: Card[] }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">Cards ({cards.length})</h2>
-      <ul className="flex flex-col gap-2">
+      <h2 className={sectionTitleClass}>Cards ({cards.length})</h2>
+      <ul className="flex flex-col gap-3">
         {cards.map((card) => (
-          <li
-            key={card.id}
-            className={`${surfaceClass} flex flex-col gap-3 p-4`}
-          >
-            <div className="flex min-w-0 flex-col gap-1">
-              <p className="break-words font-semibold">
-                <span className="text-ink-soft">Q:</span> {card.front}
-              </p>
-              <p className="break-words">
-                <span className="font-semibold text-ink-soft">A:</span> {card.back}
-              </p>
-            </div>
-            <div className="flex items-center justify-between gap-2 border-t border-ink/10 pt-2">
+          <li key={card.id} className={`${surfaceClass} flex flex-col gap-3 p-4`}>
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex min-w-0 flex-col gap-1">
+                <p className="break-words font-semibold">
+                  <span className="text-muted">Q:</span> {card.front}
+                </p>
+                <p className="break-words text-muted">
+                  <span className="font-semibold">A:</span> {card.back}
+                </p>
+              </div>
               <BoxBadge box={card.box} />
-              <form action={deleteCard.bind(null, deckId, card.id)}>
-                <button type="submit" className={dangerButtonClass}>
-                  Delete
-                </button>
-              </form>
             </div>
+            <form
+              action={deleteCard.bind(null, deckId, card.id)}
+              className="-mb-2 -mr-2 self-end"
+            >
+              <button type="submit" className={deleteButtonClass}>
+                Delete
+              </button>
+            </form>
           </li>
         ))}
       </ul>
