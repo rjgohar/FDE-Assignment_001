@@ -1,24 +1,62 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* "Index cards on a desk": cool desk, white cards, navy ink. */
+@theme {
+  --color-desk: #dce3ea;
+  --color-card: #ffffff;
+  --color-ink: #1b2a41;
+  --color-ink-soft: #4a5a70;
+  --color-margin: #c8423b;
+  --color-rule: #86acd8;
+  --color-pass: #2e7650;
+  --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-desk);
+  color: var(--color-ink);
+}
+
+/* One visible focus style for every interactive element. */
+:where(a, button, input):focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+/* The study card: a ruled index card with a red line under the header band. */
+.index-card {
+  background-color: var(--color-card);
+  background-image:
+    linear-gradient(var(--color-margin), var(--color-margin)),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent calc(2rem - 1px),
+      var(--color-rule) calc(2rem - 1px),
+      var(--color-rule) 2rem
+    );
+  background-size:
+    100% 2px,
+    100% 100%;
+  background-position:
+    0 3.5rem,
+    0 3.5rem;
+  background-repeat: no-repeat, no-repeat;
+  box-shadow:
+    0 1px 0 rgb(27 42 65 / 0.08),
+    0 12px 28px -12px rgb(27 42 65 / 0.35);
+}
+
+/* The one motion moment: the answer fading in when revealed. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 220ms ease-out;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
 }

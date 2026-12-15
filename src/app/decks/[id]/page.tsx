@@ -3,6 +3,12 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { listCards } from "@/lib/cards";
 import { getDeck } from "@/lib/decks";
+import {
+  BackLink,
+  deckTitleClass,
+  pageClass,
+  primaryButtonClass,
+} from "@/app/ui";
 import { AddCardForm } from "./add-card-form";
 import { CardList } from "./card-list";
 
@@ -17,19 +23,18 @@ async function DeckDetails({ params }: { params: Promise<{ id: string }> }) {
 
   return (
     <>
-      <div className="flex items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold">{deck.name}</h1>
+      <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <h1 className={deckTitleClass}>
+          {deck.name}
+        </h1>
         {cards.length > 0 ? (
-          <Link
-            href={`/decks/${deck.id}/study`}
-            className="border rounded px-3 py-1"
-          >
+          <Link href={`/decks/${deck.id}/study`} className={primaryButtonClass}>
             Study
           </Link>
         ) : (
-          <p>Add cards first</p>
+          <p className="text-ink-soft">Add cards first</p>
         )}
-      </div>
+      </header>
       <AddCardForm deckId={deck.id} />
       <CardList deckId={deck.id} cards={cards} />
     </>
@@ -38,11 +43,9 @@ async function DeckDetails({ params }: { params: Promise<{ id: string }> }) {
 
 export default function DeckPage({ params }: PageProps<"/decks/[id]">) {
   return (
-    <main className="mx-auto w-full max-w-xl p-6 flex flex-col gap-6">
-      <Link href="/" className="underline">
-        ← All decks
-      </Link>
-      <Suspense fallback={<p>Loading deck…</p>}>
+    <main className={pageClass}>
+      <BackLink href="/">← All decks</BackLink>
+      <Suspense fallback={<p className="text-ink-soft">Loading deck…</p>}>
         <DeckDetails params={params} />
       </Suspense>
     </main>
