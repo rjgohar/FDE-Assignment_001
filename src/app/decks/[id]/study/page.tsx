@@ -38,12 +38,8 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
     return (
       <>
         {backLink}
-        <h1 className={deckTitleClass}>
-          {deck.name}
-        </h1>
-        <p className={emptyStateClass}>
-          Add cards first
-        </p>
+        <h1 className={deckTitleClass}>{deck.name}</h1>
+        <p className={emptyStateClass}>Add cards first</p>
       </>
     );
   }
@@ -51,7 +47,7 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
   return (
     <>
       {backLink}
-      <h1 className="text-xl font-bold text-ink-soft break-words">
+      <h1 className="text-lg font-semibold text-muted break-words">
         Study: {deck.name}
       </h1>
       <StudySession deckId={deck.id} queue={queue} />
@@ -62,7 +58,7 @@ async function StudyDetails({ params }: { params: Promise<{ id: string }> }) {
 export default function StudyPage({ params }: PageProps<"/decks/[id]/study">) {
   return (
     <main className={pageClass}>
-      <Suspense fallback={<p className="text-ink-soft">Loading session…</p>}>
+      <Suspense fallback={<p className="text-muted">Loading session…</p>}>
         <StudyDetails params={params} />
       </Suspense>
     </main>

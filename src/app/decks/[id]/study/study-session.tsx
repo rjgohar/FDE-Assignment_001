@@ -8,6 +8,7 @@ import {
   largeButtonClass,
   primaryButtonClass,
   primaryColors,
+  surfaceClass,
 } from "@/app/ui";
 import { answerCard } from "./actions";
 
@@ -42,11 +43,11 @@ function Session(props: SessionProps) {
 
   if (index >= queue.length) {
     return (
-      <section className="index-card reveal flex flex-col gap-6 rounded-lg px-5 pt-14 pb-6 sm:px-8">
-        <p className="text-2xl leading-8 font-extrabold">
+      <section className={`${surfaceClass} reveal flex flex-col items-center gap-6 px-6 py-10 text-center`}>
+        <p className="text-2xl font-bold">
           Session complete: {correctCount} correct, {missedCount} missed
         </p>
-        <Link href={`/decks/${props.deckId}`} className={`${primaryButtonClass} self-start`}>
+        <Link href={`/decks/${props.deckId}`} className={primaryButtonClass}>
           Back to deck
         </Link>
       </section>
@@ -76,29 +77,26 @@ function Session(props: SessionProps) {
 
   return (
     <section className="flex flex-col gap-5">
-      <article className="index-card flex min-h-[19.5rem] flex-col rounded-lg">
-        <header className="flex h-14 items-center justify-between gap-4 px-5 sm:px-8">
-          <p className="text-sm font-semibold text-ink-soft">
-            Card {index + 1} / {queue.length}
-          </p>
+      <div className="flex items-center gap-3">
+        <p className="shrink-0 text-sm font-medium text-muted">
+          Card {index + 1} / {queue.length}
+        </p>
+        <div aria-hidden="true" className="h-2 flex-1 overflow-hidden rounded-full bg-line">
           <div
-            aria-hidden="true"
-            className="h-1.5 w-24 overflow-hidden rounded-full bg-rule/60 sm:w-40"
-          >
-            <div
-              className="h-full rounded-full bg-pass transition-[width] duration-300 motion-reduce:transition-none"
-              style={{ width: `${progress}%` }}
-            />
-          </div>
-        </header>
-        <div className="flex flex-col px-5 pb-8 sm:px-8">
-          <p className="text-2xl leading-8 font-bold break-words">{card.front}</p>
-          {revealed && (
-            <p className="reveal mt-8 text-xl leading-8 break-words text-ink-soft">
-              {card.back}
-            </p>
-          )}
+            className="h-full rounded-full bg-accent transition-[width] duration-300 motion-reduce:transition-none"
+            style={{ width: `${progress}%` }}
+          />
         </div>
+      </div>
+      <article className={`${surfaceClass} flex min-h-64 flex-col justify-center gap-6 p-6 sm:p-10`}>
+        <p className="text-center text-2xl font-semibold break-words sm:text-3xl">
+          {card.front}
+        </p>
+        {revealed && (
+          <p className="reveal border-t border-line pt-6 text-center text-xl break-words text-muted">
+            {card.back}
+          </p>
+        )}
       </article>
       {revealed ? (
         <div className="grid grid-cols-2 gap-3">
@@ -106,7 +104,7 @@ function Session(props: SessionProps) {
             type="button"
             disabled={saving}
             onClick={() => answer(false)}
-            className={`${largeButtonClass} border-2 border-margin bg-card text-margin hover:bg-margin/10`}
+            className={`${largeButtonClass} border border-danger/30 bg-surface text-danger shadow-sm hover:bg-danger/5`}
           >
             Missed it
           </button>
@@ -114,7 +112,7 @@ function Session(props: SessionProps) {
             type="button"
             disabled={saving}
             onClick={() => answer(true)}
-            className={`${largeButtonClass} bg-pass text-card hover:bg-pass/85`}
+            className={`${largeButtonClass} bg-success text-white shadow-sm hover:bg-success/90`}
           >
             Got it
           </button>

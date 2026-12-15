@@ -1,56 +1,35 @@
 @import "tailwindcss";
 
-/* "Index cards on a desk": cool desk, white cards, navy ink. */
+/* Clean, modern palette: light slate page, white surfaces, one indigo accent. */
 @theme {
-  --color-desk: #dce3ea;
-  --color-card: #ffffff;
-  --color-ink: #1b2a41;
-  --color-ink-soft: #4a5a70;
-  --color-margin: #c8423b;
-  --color-rule: #86acd8;
-  --color-pass: #2e7650;
+  --color-page: #f8fafc;
+  --color-surface: #ffffff;
+  --color-fg: #0f172a;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-accent: #4f46e5;
+  --color-accent-strong: #4338ca;
+  --color-accent-soft: #eef2ff;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
   --font-sans: var(--font-atkinson), ui-sans-serif, system-ui, sans-serif;
 }
 
 body {
-  background: var(--color-desk);
-  color: var(--color-ink);
+  background: var(--color-page);
+  color: var(--color-fg);
 }
 
 /* One visible focus style for every interactive element. */
 :where(a, button, input):focus-visible {
-  outline: 3px solid var(--color-ink);
+  outline: 3px solid var(--color-accent);
   outline-offset: 2px;
 }
 
-/* The study card: a ruled index card with a red line under the header band. */
-.index-card {
-  background-color: var(--color-card);
-  background-image:
-    linear-gradient(var(--color-margin), var(--color-margin)),
-    repeating-linear-gradient(
-      to bottom,
-      transparent 0,
-      transparent calc(2rem - 1px),
-      var(--color-rule) calc(2rem - 1px),
-      var(--color-rule) 2rem
-    );
-  background-size:
-    100% 2px,
-    100% 100%;
-  background-position:
-    0 3.5rem,
-    0 3.5rem;
-  background-repeat: no-repeat, no-repeat;
-  box-shadow:
-    0 1px 0 rgb(27 42 65 / 0.08),
-    0 12px 28px -12px rgb(27 42 65 / 0.35);
-}
-
-/* The one motion moment: the answer fading in when revealed. */
+/* A short fade when the answer is revealed. */
 @media (prefers-reduced-motion: no-preference) {
   .reveal {
-    animation: reveal 220ms ease-out;
+    animation: reveal 200ms ease-out;
   }
 }
 

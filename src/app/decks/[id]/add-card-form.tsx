@@ -1,11 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useId, useRef } from "react";
 import {
   errorClass,
   inputClass,
+  labelClass,
   panelClass,
   primaryButtonClass,
+  sectionTitleClass,
 } from "@/app/ui";
 import { MAX_TEXT_LENGTH } from "@/lib/validation";
 import { createCard, type CardFormState } from "./actions";
@@ -17,22 +19,33 @@ export function AddCardForm({ deckId }: { deckId: string }) {
     createCard.bind(null, deckId),
     initialState,
   );
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // After a card is added the form resets; put the cursor back on the front.
+  useEffect(() => {
+    if (state !== initialState && !state.errors && !state.formError) {
+      const front = formRef.current?.elements.namedItem("front");
+      if (front instanceof HTMLInputElement) front.focus();
+    }
+  }, [state]);
 
   return (
-    <form action={formAction} className={`${panelClass} flex flex-col gap-4`}>
-      <h2 className="text-xl font-bold">Add a card</h2>
-      <Field
-        name="front"
-        label="Front (question)"
-        defaultValue={state.values?.front}
-        error={state.errors?.front}
-      />
-      <Field
-        name="back"
-        label="Back (answer)"
-        defaultValue={state.values?.back}
-        error={state.errors?.back}
-      />
+    <form ref={formRef} action={formAction} className={`${panelClass} flex flex-col gap-4`}>
+      <h2 className={sectionTitleClass}>Add a card</h2>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Field
+          name="front"
+          label="Front (question)"
+          defaultValue={state.values?.front}
+          error={state.errors?.front}
+        />
+        <Field
+          name="back"
+          label="Back (answer)"
+          defaultValue={state.values?.back}
+          error={state.errors?.back}
+        />
+      </div>
       <button
         type="submit"
         disabled={pending}
@@ -53,14 +66,16 @@ function Field(props: {
   defaultValue?: string;
   error?: string;
 }) {
-  const errorId = `${props.name}-error`;
+  // Unique ids: hidden pages stay in the DOM (cacheComponents), so fixed ids could clash.
+  const inputId = useId();
+  const errorId = useId();
   return (
     <div className="flex flex-col gap-1">
-      <label htmlFor={props.name} className="font-semibold">
+      <label htmlFor={inputId} className={labelClass}>
         {props.label}
       </label>
       <input
-        id={props.name}
+        id={inputId}
         name={props.name}
         required
         maxLength={MAX_TEXT_LENGTH}
