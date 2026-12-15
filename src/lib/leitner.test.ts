@@ -25,6 +25,10 @@ describe("nextBox", () => {
     expect(nextBox(4, true)).toBe(5);
   });
 
+  it("moves a card in box 2 answered correctly to box 3", () => {
+    expect(nextBox(2, true)).toBe(3);
+  });
+
   it("keeps a correct card in box 5", () => {
     expect(nextBox(5, true)).toBe(5);
   });
@@ -42,6 +46,15 @@ describe("orderStudyQueue", () => {
       card("box2", 2, "2026-01-01T10:02:00Z"),
     ];
     expect(ids(orderStudyQueue(cards))).toEqual(["box1", "box2", "box3"]);
+  });
+
+  it("given cards in boxes 3, 1, 2, the next card is the box-1 card", () => {
+    const cards = [
+      card("box3", 3, "2026-01-01T10:00:00Z"),
+      card("box1", 1, "2026-01-01T10:01:00Z"),
+      card("box2", 2, "2026-01-01T10:02:00Z"),
+    ];
+    expect(orderStudyQueue(cards)[0].id).toBe("box1");
   });
 
   it("within a box, shows never-reviewed cards first, then the oldest review", () => {
