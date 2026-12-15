@@ -12,7 +12,12 @@ export function CardList({ deckId, cards }: { deckId: string; cards: Card[] }) {
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className={sectionTitleClass}>Cards ({cards.length})</h2>
+      <div className="flex flex-col gap-1">
+        <h2 className={sectionTitleClass}>Cards ({cards.length})</h2>
+        <p className="text-sm text-muted">
+          Answers are hidden. Tap Study to reveal them.
+        </p>
+      </div>
       <ul className="flex flex-col gap-3">
         {cards.map((card) => (
           <li key={card.id} className={`${surfaceClass} flex flex-col gap-3 p-4`}>
@@ -21,8 +26,10 @@ export function CardList({ deckId, cards }: { deckId: string; cards: Card[] }) {
                 <p className="break-words font-semibold">
                   <span className="text-muted">Q:</span> {card.front}
                 </p>
-                <p className="break-words text-muted">
-                  <span className="font-semibold">A:</span> {card.back}
+                {/* The answer is never sent to the page; it shows only while studying. */}
+                <p className="text-muted">
+                  <span className="font-semibold">A:</span>{" "}
+                  <span aria-label="Answer hidden">****</span>
                 </p>
               </div>
               <BoxBadge box={card.box} />
