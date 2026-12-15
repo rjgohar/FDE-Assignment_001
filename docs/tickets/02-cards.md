@@ -2,7 +2,7 @@
 
 **What to build:** Clicking a deck opens its page. It shows the deck name and a list of its cards, each with front, back and current box. A form adds a card with a front (question) and a back (answer). The server rejects an empty or too-long field and shows a clear message. Cards can be deleted. A deck with cards shows a Study button, and an empty deck shows "Add cards first" instead.
 
-Spec: `.scratch/studysprint-mvp/spec.md`
+Spec: `docs/PRD.md`
 
 **Blocked by:** 01
 

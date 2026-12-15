@@ -8,7 +8,7 @@ The Leitner rules (spec, "Leitner Rules") live in one pure module, built test fi
 
 The queue is built once when the session starts and never changes during it.
 
-Spec: `.scratch/studysprint-mvp/spec.md`
+Spec: `docs/PRD.md`
 
 **Blocked by:** 02
 

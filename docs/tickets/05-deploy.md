@@ -2,7 +2,7 @@
 
 **What to build:** StudySprint is live on a public Vercel URL and backed by the Supabase database. Every push to the main branch redeploys automatically. This can be done right after 01, so the later tickets go straight to production.
 
-Spec: `.scratch/studysprint-mvp/spec.md`
+Spec: `docs/PRD.md`
 
 **Blocked by:** 01
 

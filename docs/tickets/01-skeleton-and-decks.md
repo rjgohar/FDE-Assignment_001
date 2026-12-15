@@ -2,7 +2,7 @@
 
 **What to build:** A visitor opens StudySprint and lands on the home page. It lists every deck stored in Supabase. They can create a deck by name and delete one. This ticket also sets up the project the other tickets build on: Next.js (App Router, TypeScript), Tailwind, Vitest, the full Supabase schema (`decks` and `cards`, as in the spec's data model), and a server-only Supabase client that reads `SUPABASE_SECRET_KEY` from `process.env`. Keep the styling plain; ticket 04 polishes it.
 
-Spec: `.scratch/studysprint-mvp/spec.md`
+Spec: `docs/PRD.md`
 
 **Blocked by:** None (can start immediately)
 

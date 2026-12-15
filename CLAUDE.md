@@ -1,7 +1,7 @@
 # StudySprint
 
 A flashcard app: decks of cards, study mode with Leitner boxes.
-The PRD and tickets are in this repo (created by /to-spec and /to-tickets).
+The PRD is `docs/PRD.md`; tickets are in `docs/tickets/` (created by /to-spec and /to-tickets).
 
 ## Stack
 

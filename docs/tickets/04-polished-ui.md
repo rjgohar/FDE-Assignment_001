@@ -2,7 +2,7 @@
 
 **What to build:** Give the three pages (home, deck, study) a deliberate, consistent look using the `frontend-design` skill, with no change in behaviour. The study screen should feel focused: one big card, clear "Show answer" / "Got it" / "Missed it" buttons and visible progress. Box levels should be easy to scan in the card list, for example with a small badge per box. Everything must work on a phone screen.
 
-Spec: `.scratch/studysprint-mvp/spec.md`
+Spec: `docs/PRD.md`
 
 **Blocked by:** 03
 
