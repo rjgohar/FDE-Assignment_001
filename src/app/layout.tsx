@@ -5,6 +5,8 @@ import "./globals.css";
 const atkinson = Atkinson_Hyperlegible_Next({
   subsets: ["latin"],
   variable: "--font-atkinson",
+  // Next has no fallback metrics for this font yet; skip it to avoid a warning.
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {

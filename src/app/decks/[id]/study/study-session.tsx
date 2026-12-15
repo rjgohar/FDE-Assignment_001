@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import {
   errorClass,
@@ -12,11 +13,24 @@ import { answerCard } from "./actions";
 
 export type StudyCard = { id: string; front: string; back: string };
 
+type SessionProps = { deckId: string; queue: StudyCard[] };
+
+/**
+ * cacheComponents keeps a page's state when you navigate away and back, so a
+ * finished session would reappear. Keying on bfcacheId starts a new session
+ * (with the deck's current cards) on every fresh navigation, while browser
+ * back/forward still returns to the session in progress.
+ */
+export function StudySession(props: SessionProps) {
+  const { bfcacheId } = useRouter();
+  return <Session key={bfcacheId} {...props} />;
+}
+
 /**
  * One pass through a fixed queue: each card is shown once, and a missed card
  * is not repeated. Each answer is saved before moving on.
  */
-export function StudySession(props: { deckId: string; queue: StudyCard[] }) {
+function Session(props: SessionProps) {
   // Snapshot the queue so a server re-render can never reorder the session.
   const [queue] = useState(props.queue);
   const [index, setIndex] = useState(0);
